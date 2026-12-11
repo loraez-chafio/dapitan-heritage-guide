@@ -2,13 +2,30 @@
 interface Props {
   title: string;
   subtitle?: string;
+  image?: string;
 }
 
-const { title, subtitle } = Astro.props;
+const { title, subtitle, image } = Astro.props;
 ---
 
-<section class="page-header border-b border-line bg-green text-on-green">
-  <div class="mx-auto max-w-6xl px-6 py-16">
+<section class="page-header relative overflow-hidden border-b border-line bg-green text-[#f9f3e2]">
+  {
+    image && (
+      <>
+        <img
+          src={image}
+          alt=""
+          aria-hidden="true"
+          width="1600"
+          height="900"
+          data-parallax
+          class="absolute inset-x-0 -top-[15%] h-[130%] w-full object-cover"
+        />
+        <div class="absolute inset-0 bg-black/60" aria-hidden="true" />
+      </>
+    )
+  }
+  <div class="relative mx-auto max-w-6xl px-6 py-20">
     <h1 class="font-display text-4xl font-bold md:text-5xl">{title}</h1>
     {subtitle && <p class="mt-3 max-w-2xl text-lg">{subtitle}</p>}
   </div>
