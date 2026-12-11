@@ -37,10 +37,22 @@ const {
     </script>
   </head>
   <body class="min-h-screen flex flex-col bg-bg text-ink">
+    <div
+      id="scroll-progress"
+      aria-hidden="true"
+      class="fixed left-0 top-0 z-50 h-1 w-full bg-gold"
+      style="transform: scaleX(0); transform-origin: left;"
+    >
+    </div>
+
     <Header />
     <main class="flex-1">
       <slot />
     </main>
     <Footer />
+
+    <script>
+      import '../scripts/animations.js';
+    </script>
   </body>
 </html>
