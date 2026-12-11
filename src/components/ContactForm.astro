@@ -1,0 +1,76 @@
+---
+---
+
+<form id="inquiry-form" class="grid max-w-xl gap-5" aria-describedby="form-status">
+  <div class="grid gap-1">
+    <label for="name" class="text-sm font-medium text-ink">Full name</label>
+    <input
+      id="name"
+      name="name"
+      type="text"
+      required
+      autocomplete="name"
+      class="rounded border border-line bg-surface px-3 py-2 text-ink focus:border-gold focus:outline-none"
+    />
+  </div>
+
+  <div class="grid gap-1">
+    <label for="email" class="text-sm font-medium text-ink">Email address</label>
+    <input
+      id="email"
+      name="email"
+      type="email"
+      required
+      autocomplete="email"
+      class="rounded border border-line bg-surface px-3 py-2 text-ink focus:border-gold focus:outline-none"
+    />
+  </div>
+
+  <div class="grid gap-1">
+    <label for="topic" class="text-sm font-medium text-ink">Topic</label>
+    <select
+      id="topic"
+      name="topic"
+      class="rounded border border-line bg-surface px-3 py-2 text-ink focus:border-gold focus:outline-none"
+    >
+      <option>Tourism inquiry</option>
+      <option>Festival information</option>
+      <option>Visitor feedback</option>
+    </select>
+  </div>
+
+  <div class="grid gap-1">
+    <label for="message" class="text-sm font-medium text-ink">Message</label>
+    <textarea
+      id="message"
+      name="message"
+      rows="5"
+      required
+      maxlength="1000"
+      class="rounded border border-line bg-surface px-3 py-2 text-ink focus:border-gold focus:outline-none"
+    ></textarea>
+  </div>
+
+  <button
+    type="submit"
+    class="w-fit rounded bg-green px-6 py-3 font-semibold text-on-green hover:opacity-90"
+  >
+    Send inquiry
+  </button>
+
+  <p id="form-status" role="status" aria-live="polite" class="text-sm text-muted"></p>
+</form>
+
+<script>
+  const form = document.getElementById('inquiry-form') as HTMLFormElement | null;
+  const status = document.getElementById('form-status');
+
+  if (form && status) {
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      status.textContent =
+        'Thank you! Your inquiry has been recorded. (Email sending is not enabled yet.)';
+      form.reset();
+    });
+  }
+</script>

@@ -1,0 +1,17 @@
+---
+interface Props {
+  name: string;
+  category: string;
+  location: string;
+  description: string;
+}
+
+const { name, category, location, description } = Astro.props;
+---
+
+<article class="reveal flex h-full flex-col rounded-lg border border-line bg-surface p-6">
+  <p class="text-xs font-semibold uppercase tracking-wide text-gold">{category}</p>
+  <h3 class="mt-2 font-display text-xl font-bold text-ink">{name}</h3>
+  <p class="mt-1 text-sm text-muted">{location}</p>
+  <p class="mt-4 text-ink">{description}</p>
+</article>
