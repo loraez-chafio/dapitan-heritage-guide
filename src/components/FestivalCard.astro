@@ -1,38 +1,25 @@
 ---
-interface Props {
-  name: string;
-  when: string;
-  type: string;
-  description: string;
-  image?: string;
-  imageAlt?: string;
-}
-
-const { name, when, type, description, image, imageAlt = '' } = Astro.props;
+// Reads the fields from src/data/festivals.js:
+// id, name, when, type, description, image, imageAlt
+const { festival } = Astro.props;
+const { name, when, type, description, image, imageAlt } = festival;
 ---
-
-<article
-  class="reveal group flex h-full flex-col overflow-hidden rounded-lg border border-line bg-surface"
->
-  {
-    image && (
-      <div class="aspect-[4/3] overflow-hidden bg-green">
-        <img
-          src={image}
-          alt={imageAlt}
-          width="800"
-          height="600"
-          loading="lazy"
-          decoding="async"
-          class="h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-105"
-        />
-      </div>
-    )
-  }
-  <div class="flex flex-1 flex-col p-6">
-    <p class="text-xs font-semibold uppercase tracking-wide text-gold">{type}</p>
-    <h3 class="mt-2 font-display text-xl font-bold text-ink">{name}</h3>
-    <p class="mt-1 text-sm font-medium text-green">{when}</p>
-    <p class="mt-4 text-ink">{description}</p>
+<article class="reveal group flex flex-col overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm dark:border-stone-700 dark:bg-stone-900">
+  <figure class="aspect-[4/3] overflow-hidden bg-stone-200 dark:bg-stone-800">
+    <img
+      src={image}
+      alt={imageAlt}
+      width="800"
+      height="600"
+      loading="lazy"
+      decoding="async"
+      class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+    />
+  </figure>
+  <div class="flex flex-1 flex-col gap-2 p-5">
+    <p class="text-sm font-medium text-amber-800 dark:text-amber-300">{type}</p>
+    <h3 class="text-xl font-semibold text-stone-900 dark:text-stone-50">{name}</h3>
+    <p class="text-sm text-stone-600 dark:text-stone-400">{when}</p>
+    <p class="text-stone-700 dark:text-stone-300">{description}</p>
   </div>
 </article>

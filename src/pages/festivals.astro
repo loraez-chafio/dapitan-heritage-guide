@@ -5,15 +5,34 @@ import Section from '../components/Section.astro';
 import FestivalCard from '../components/FestivalCard.astro';
 import { festivals } from '../data/festivals.js';
 
+// Same shape as landmarks.astro: { image, name }
 const slides = festivals.map((item) => ({ image: item.image, name: item.name }));
 
 const tips = [
-  'Dress modestly when entering churches and shrines.',
-  'Ask permission before photographing people, especially during religious processions.',
-  'Keep to marked paths and follow staff instructions at heritage sites.',
-  'Do not touch exhibits, markers or monuments.',
-  'Arrive early for festival events; streets may be closed and crowds are large.',
-  'Carry water and sun protection, and keep your belongings secure in crowds.',
+  {
+    title: 'Dress and behave respectfully',
+    text: 'Many festivals begin with a Mass or a procession. Dress modestly and keep your voice down during religious moments.',
+  },
+  {
+    title: 'Ask before taking close-up photos',
+    text: 'Performers and devotees are happy to be photographed in public, but ask first for portraits and never block a procession for a shot.',
+  },
+  {
+    title: 'Confirm dates early',
+    text: 'Some festival dates shift each year. Check with the City Tourism Office before you book your trip.',
+  },
+  {
+    title: 'Book ahead and arrive early',
+    text: 'Rooms fill up during festival week. Reserve accommodation in advance and reach the street route early for a good viewing spot.',
+  },
+  {
+    title: 'Carry water and small cash',
+    text: 'Streets get hot and crowded, and many food and souvenir stalls only accept cash.',
+  },
+  {
+    title: 'Follow marshals and local advice',
+    text: 'Streets close during parades. Follow the directions of event marshals and leave extra time to walk between venues.',
+  },
 ];
 ---
 
@@ -22,23 +41,22 @@ const tips = [
     title="Festivals & Cultural Calendar"
     subtitle="Celebrations that keep Dapitan's history, faith and community alive."
     slides={slides}
-    label="Featured festivals"
-    groupLabel="Choose a festival slide"
   />
 
-  <Section
-    id="calendar"
-    title="Annual Festivals & Events"
-    intro="Dates can shift from year to year, so confirm with the City Tourism Office before you travel."
-  >
-    <div class="grid gap-6 sm:grid-cols-2">
-      {festivals.map((item) => <FestivalCard {...item} />)}
+  <Section id="festivals" title="Annual Festivals and Observances">
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {festivals.map((festival) => <FestivalCard festival={festival} />)}
     </div>
   </Section>
 
   <Section id="etiquette" title="Visitor Etiquette & Travel Tips">
-    <ul class="grid max-w-3xl list-disc gap-3 pl-6 text-ink">
-      {tips.map((tip) => <li class="reveal">{tip}</li>)}
+    <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {tips.map((tip) => (
+        <li class="reveal rounded-lg border border-stone-300 border-l-4 border-l-emerald-800 bg-white p-6 shadow-md dark:border-stone-600 dark:border-l-emerald-400 dark:bg-stone-900">
+          <h3 class="text-lg font-semibold text-stone-900 dark:text-stone-50">{tip.title}</h3>
+          <p class="mt-2 leading-relaxed text-stone-700 dark:text-stone-300">{tip.text}</p>
+        </li>
+      ))}
     </ul>
   </Section>
 </BaseLayout>

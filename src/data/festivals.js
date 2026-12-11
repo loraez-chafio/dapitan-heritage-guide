@@ -6,18 +6,18 @@ export const festivals = [
     type: 'Street Festival',
     description:
       'A festival rooted in the city’s devotion to its patron saint, known for its street dancing and dramatic re-enactments.',
-    image: '/images/festivals/kinabayo.jpg',
+    image: '/images/festivals/kinabayo-festival.jpg',
     imageAlt: 'Performers at the Kinabayo Festival in Dapitan City',
   },
   {
-    id: 'handuran',
-    name: 'Handuran Festival',
+    id: 'handuraw',
+    name: 'Handuraw Festival',
     when: 'Check with the City Tourism Office',
     type: 'Cultural Festival',
     description:
       'A celebration of remembrance, honouring Dapitan’s history and the legacy of Rizal’s years in the city.',
-    image: '/images/festivals/handuran.jpg',
-    imageAlt: 'The Handuran Festival celebration in Dapitan City',
+    image: '/images/festivals/handuraw.jpg',
+    imageAlt: 'The Handuraw Festival celebration in Dapitan City',
   },
   {
     id: 'rizal-birthday',

@@ -5,6 +5,13 @@ import LandmarkCard from '../components/LandmarkCard.astro';
 import { landmarks } from '../data/landmarks.js';
 
 const featured = landmarks.slice(0, 3);
+
+const quickFacts = [
+  { label: 'Where', value: 'Zamboanga del Norte, Mindanao' },
+  { label: 'Known for', value: "José Rizal's years in exile, 1892–1896" },
+  { label: 'Must-see sites', value: 'Rizal Shrine, Relief Map of Mindanao, St. James the Greater Church' },
+  { label: 'Festivals', value: 'Kinabayo in July, Handuraw, Rizal Day on December 30' },
+];
 ---
 
 <BaseLayout title="Dapitan Heritage Guide | Home">
@@ -38,12 +45,30 @@ const featured = landmarks.slice(0, 3);
   <Section
     id="overview"
     title="Destination Overview"
-    intro="Dapitan City, in Zamboanga del Norte, is remembered as the place where José Rizal lived in exile. Today it keeps that history alive through its shrines, its old church, and festivals such as Kinabayo and Handuran."
+    intro="Dapitan City, in Zamboanga del Norte, is remembered as the place where José Rizal lived in exile. Today it keeps that history alive through its shrines, its old church, and festivals such as Kinabayo and Handuraw."
   >
-    <p class="max-w-3xl text-ink">
-      Walk the heritage sites, learn the story behind the Relief Map of Mindanao, and plan your
-      visit around the city's cultural calendar.
-    </p>
+    <div class="max-w-3xl space-y-5 text-lg leading-relaxed text-ink">
+      <p>
+        Rizal was sent to Dapitan in 1892 and lived here until 1896. During those years he worked
+        as a physician and teacher, and he took part in projects that improved daily life for the
+        townspeople. Many of the places connected to his stay are still open to visitors.
+      </p>
+      <p>
+        Walk the heritage sites, learn the story behind the Relief Map of Mindanao, and plan your
+        visit around the city's cultural calendar. Between the historic plaza, the church of
+        St. James the Greater and the beaches along the coast, one trip can cover history, faith
+        and the outdoors.
+      </p>
+    </div>
+
+    <dl class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {quickFacts.map((fact) => (
+        <div class="rounded-lg border border-line border-l-4 border-l-green p-5">
+          <dt class="font-semibold text-green">{fact.label}</dt>
+          <dd class="mt-1 text-ink">{fact.value}</dd>
+        </div>
+      ))}
+    </dl>
   </Section>
 
   <Section
