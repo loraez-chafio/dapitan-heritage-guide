@@ -3,28 +3,28 @@
 /* Class-based dark mode: <html class="dark"> */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Light (parchment) tokens */
+/* Light (parchment) tokens: Deep Forest and Antique Gold */
 :root {
-  --bg: #f4ecd8;
-  --surface: #fbf6e9;
+  --bg: #f1e9d2;
+  --surface: #f9f3e2;
   --ink: #1a1814;
   --muted: #5c5546;
-  --green: #2f5d3a;
-  --gold: #8a6414;
-  --line: #d8cba8;
-  --on-green: #fbf6e9;
+  --green: #1f4a32;
+  --gold: #7a5a12;
+  --line: #d4c7a3;
+  --on-green: #f9f3e2;
 }
 
 /* Dark (ink black) tokens */
 .dark {
-  --bg: #14120e;
-  --surface: #1e1b15;
-  --ink: #f1e8d0;
+  --bg: #12110d;
+  --surface: #1c1a14;
+  --ink: #f0e7cf;
   --muted: #b5aa90;
-  --green: #7fb88a;
-  --gold: #d9b25a;
+  --green: #6fae8a;
+  --gold: #cfa94f;
   --line: #3a352a;
-  --on-green: #14120e;
+  --on-green: #12110d;
 }
 
 @theme inline {
@@ -37,12 +37,19 @@
   --color-line: var(--line);
   --color-on-green: var(--on-green);
 
-  --font-display: Georgia, "Times New Roman", serif;
-  --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 body {
   background-color: var(--bg);
   color: var(--ink);
-  font-family: var(--font-body);
+  font-family: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
 }
