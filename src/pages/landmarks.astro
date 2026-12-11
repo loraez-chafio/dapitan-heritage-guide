@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Section from '../components/Section.astro';
+import LandmarkCard from '../components/LandmarkCard.astro';
+import { landmarks } from '../data/landmarks.js';
+---
+
+<BaseLayout title="Heritage & Landmarks | Dapitan Heritage Guide">
+  <PageHeader
+    title="Heritage & Landmarks"
+    subtitle="Historic sites, sacred spaces and natural attractions across Dapitan City."
+  />
+
+  <Section id="catalog" title="Landmark Catalog">
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {landmarks.map((item) => <LandmarkCard {...item} />)}
+    </div>
+  </Section>
+</BaseLayout>

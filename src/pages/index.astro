@@ -1,25 +1,60 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import LandmarkCard from '../components/LandmarkCard.astro';
+import { landmarks } from '../data/landmarks.js';
+
+const featured = landmarks.slice(0, 3);
 ---
 
 <BaseLayout title="Dapitan Heritage Guide | Home">
-  <section class="bg-green text-on-green">
+  <section class="hero bg-green text-on-green">
     <div class="mx-auto max-w-6xl px-6 py-24">
-      <h1 class="font-display text-4xl font-bold md:text-6xl">Dapitan City</h1>
-      <p class="mt-4 max-w-2xl text-lg">
+      <h1 class="hero-title font-display text-4xl font-bold md:text-6xl">Dapitan City</h1>
+      <p class="hero-tagline mt-4 max-w-2xl text-lg">
         Where Rizal's exile became a legacy of heritage, faith and festival.
       </p>
       <a
         href="/landmarks"
-        class="mt-8 inline-block rounded bg-gold px-6 py-3 font-semibold text-bg hover:opacity-90"
+        class="hero-cta mt-8 inline-block rounded bg-gold px-6 py-3 font-semibold text-bg hover:opacity-90"
       >
         Explore Landmarks
       </a>
     </div>
   </section>
 
-  <section class="mx-auto max-w-6xl px-6 py-16">
-    <h2 class="font-display text-3xl font-bold text-green">Destination Overview</h2>
-    <p class="mt-4 text-muted">Overview content goes here (Phase 2).</p>
-  </section>
+  <Section
+    id="overview"
+    title="Destination Overview"
+    intro="Dapitan City, in Zamboanga del Norte, is remembered as the place where José Rizal lived in exile. Today it keeps that history alive through its shrines, its old church, and festivals such as Kinabayo and Handuran."
+  >
+    <p class="max-w-3xl text-ink">
+      Walk the heritage sites, learn the story behind the Relief Map of Mindanao, and plan your
+      visit around the city's cultural calendar.
+    </p>
+  </Section>
+
+  <Section
+    id="highlights"
+    title="Featured Highlights"
+    intro="Three places to start your journey through Dapitan."
+  >
+    <div class="grid gap-6 md:grid-cols-3">
+      {featured.map((item) => <LandmarkCard {...item} />)}
+    </div>
+  </Section>
+
+  <Section id="explore" title="Keep Exploring">
+    <ul class="flex flex-wrap gap-4">
+      <li>
+        <a class="inline-block rounded border border-green px-5 py-2 font-medium text-green hover:bg-green hover:text-on-green" href="/landmarks">All landmarks</a>
+      </li>
+      <li>
+        <a class="inline-block rounded border border-green px-5 py-2 font-medium text-green hover:bg-green hover:text-on-green" href="/festivals">Festivals &amp; calendar</a>
+      </li>
+      <li>
+        <a class="inline-block rounded border border-green px-5 py-2 font-medium text-green hover:bg-green hover:text-on-green" href="/visit">Plan your visit</a>
+      </li>
+    </ul>
+  </Section>
 </BaseLayout>
