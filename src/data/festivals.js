@@ -6,6 +6,8 @@ export const festivals = [
     type: 'Street Festival',
     description:
       'A festival rooted in the city’s devotion to its patron saint, known for its street dancing and dramatic re-enactments.',
+    image: '/images/festivals/kinabayo.jpg',
+    imageAlt: 'Performers at the Kinabayo Festival in Dapitan City',
   },
   {
     id: 'handuran',
@@ -14,6 +16,8 @@ export const festivals = [
     type: 'Cultural Festival',
     description:
       'A celebration of remembrance, honouring Dapitan’s history and the legacy of Rizal’s years in the city.',
+    image: '/images/festivals/handuran.jpg',
+    imageAlt: 'The Handuran Festival celebration in Dapitan City',
   },
   {
     id: 'rizal-birthday',
@@ -22,6 +26,8 @@ export const festivals = [
     type: 'Commemoration',
     description:
       'An annual observance of José Rizal’s birthday, with programs and tributes at the Rizal Shrine and around the city.',
+    image: '/images/festivals/rizal-birthday.jpg',
+    imageAlt: 'A commemoration program for Rizal’s birthday in Dapitan',
   },
   {
     id: 'rizal-day',
@@ -30,5 +36,7 @@ export const festivals = [
     type: 'National Observance',
     description:
       'A national day of remembrance for Rizal, marked in Dapitan with wreath-laying and ceremonies at heritage sites.',
+    image: '/images/festivals/rizal-day.jpg',
+    imageAlt: 'A Rizal Day ceremony at a heritage site in Dapitan',
   },
 ];
