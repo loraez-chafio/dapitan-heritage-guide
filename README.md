@@ -1,46 +1,85 @@
-# Astro Starter Kit: Basics
+# Dapitan Heritage Guide
 
-```sh
-npm create astro@latest -- --template basics
+A multi-page Cultural Heritage, Tourism & Festival Guide for **Dapitan City, Zamboanga del Norte**, featuring the Rizal Exile Shrine and the Kinabayo Festival.
+
+**Live site:** https://dapitan-heritage-guide.vercel.app
+**Repository:** https://github.com/loraez-chafio/dapitan-heritage-guide
+
+## Pages
+
+| Route | Purpose |
+|---|---|
+| `/` | Home: hero, destination overview, featured highlights |
+| `/landmarks` | Catalog of heritage sites, landmarks and natural attractions |
+| `/festivals` | Annual festivals and events, plus visitor etiquette and travel tips |
+| `/visit` | Practical visitor information and tourism inquiry form |
+
+## Tech Stack
+
+- [Astro](https://astro.build) for multi-page static routing
+- [Tailwind CSS v4](https://tailwindcss.com) with design tokens defined in `@theme`
+- [GSAP](https://gsap.com) with ScrollTrigger for motion
+- Deployed on [Vercel](https://vercel.com)
+
+## Features
+
+- 4 core pages sharing one `BaseLayout`, `Header` and `Footer`
+- Content stored in `src/data/` and rendered with `.map()` into reusable cards
+- Persistent dark mode saved in `localStorage` (no flash on load)
+- Parchment, ink black and heritage green/gold palette with light and dark tokens
+- Multi-page-safe GSAP: home intro timeline, inner-page header reveal, scroll reveals, scrubbed progress bar
+- `prefers-reduced-motion` respected through `gsap.matchMedia()`
+- Semantic HTML, labelled form fields, and an accessible navigation with `aria-current`
+
+## Project Structure
+
+```
+src/
+├── components/
+│   ├── ContactForm.astro
+│   ├── FestivalCard.astro
+│   ├── Footer.astro
+│   ├── Header.astro
+│   ├── LandmarkCard.astro
+│   ├── PageHeader.astro
+│   └── Section.astro
+├── data/
+│   ├── festivals.js
+│   └── landmarks.js
+├── layouts/
+│   └── BaseLayout.astro
+├── pages/
+│   ├── index.astro
+│   ├── landmarks.astro
+│   ├── festivals.astro
+│   └── visit.astro
+├── scripts/
+│   └── animations.js
+└── styles/
+    └── global.css
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Run Locally
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
+```bash
+npm install
+npm run dev
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+Open http://localhost:4321.
 
-## 🧞 Commands
+Build for production:
 
-All commands are run from the root of the project, from a terminal:
+```bash
+npm run build
+npm run preview
+```
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+## Notes
 
-## 👀 Want to learn more?
+- The inquiry form on `/visit` is an accessible layout only; email sending is not enabled.
+- Festival dates and visitor details should be confirmed with the Dapitan City Tourism Office.
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+## Author
+
+Ralph Damiel Loraez
