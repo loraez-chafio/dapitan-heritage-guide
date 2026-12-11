@@ -1,15 +1,18 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHeader from '../components/PageHeader.astro';
+import LandmarkSlideshow from '../components/LandmarkSlideshow.astro';
 import Section from '../components/Section.astro';
 import LandmarkCard from '../components/LandmarkCard.astro';
 import { landmarks } from '../data/landmarks.js';
+
+const slides = landmarks.map((item) => ({ image: item.image, name: item.name }));
 ---
 
 <BaseLayout title="Heritage & Landmarks | Dapitan Heritage Guide">
-  <PageHeader
+  <LandmarkSlideshow
     title="Heritage & Landmarks"
     subtitle="Historic sites, sacred spaces and natural attractions across Dapitan City."
+    slides={slides}
   />
 
   <Section id="catalog" title="Landmark Catalog">
