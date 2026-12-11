@@ -3,39 +3,85 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Section from '../components/Section.astro';
 import ContactForm from '../components/ContactForm.astro';
+
+const info = [
+  {
+    title: 'How to get there',
+    summary:
+      'Dapitan City is reached by air and road, with sea routes connecting it to other parts of the Philippines.',
+    action: {
+      label: 'Open in Google Maps',
+      href: 'https://www.google.com/maps/search/?api=1&query=Dapitan+City,+Zamboanga+del+Norte,+Philippines',
+    },
+    details: [
+      { label: 'By air', text: 'Fly into Dipolog Airport, the nearest airport. Dipolog is a neighboring city, so the road trip to Dapitan is short.' },
+      { label: 'By road', text: 'From the airport, take a tricycle, jeepney or van to Dapitan City. Agree on the fare before you ride.' },
+      { label: 'By sea', text: 'Ferries and RoRo vessels serve the Dapitan port. Check the shipping lines for current routes and schedules.' },
+      { label: 'Getting around', text: 'Tricycles are the easiest way to reach the shrine, plaza and church. Hire one for the day if you plan to visit several sites.' },
+    ],
+  },
+  {
+    title: 'Best months to visit',
+    summary:
+      'Drier months are generally best for beaches and sightseeing, and festival dates can shape your trip.',
+    details: [
+      { label: 'Beaches and sightseeing', text: 'Choose the drier months for the best weather. Check the forecast before you book.' },
+      { label: 'July', text: 'Kinabayo Festival, with street dancing and re-enactments around the feast of St. James.' },
+      { label: 'June 19', text: "Commemoration of José Rizal's birthday, with programs at the Rizal Shrine." },
+      { label: 'December 30', text: 'Rizal Day, with wreath-laying and ceremonies at heritage sites.' },
+    ],
+  },
+  {
+    title: 'Tourism office hours',
+    summary:
+      'The Dapitan City Tourism Office can help you plan your visit and answer questions about local events.',
+    details: [
+      { label: 'Weekdays', text: 'Typically Monday to Friday, 8:00 AM to 5:00 PM.' },
+      { label: 'Weekends and holidays', text: 'The office may be closed. Confirm before you go.' },
+      { label: 'Ask them about', text: 'Festival dates, local guides, maps and accommodation.' },
+      { label: 'Before you visit', text: 'Call or message ahead to confirm hours, especially during festival week.' },
+    ],
+  },
+];
 ---
 
 <BaseLayout title="Visitor Guide | Dapitan Heritage Guide">
   <PageHeader
     title="Visitor Guide & Tourism Desk"
     subtitle="Everything you need to plan a trip to Dapitan City."
-      image="/images/visit/tourism-desk.jpg"
+    image="/images/visit/tourism-desk.jpg"
   />
 
   <Section id="info" title="Practical Visitor Information">
-    <dl class="grid gap-6 md:grid-cols-3">
-      <div class="reveal rounded-lg border border-line bg-surface p-6">
-        <dt class="font-display text-xl font-bold text-green">How to get there</dt>
-        <dd class="mt-2 text-ink">
-          Fly into Dipolog Airport, then continue by road to Dapitan City by tricycle, jeepney or
-          van. Confirm current routes before you travel.
-        </dd>
-      </div>
-      <div class="reveal rounded-lg border border-line bg-surface p-6">
-        <dt class="font-display text-xl font-bold text-green">Best months to visit</dt>
-        <dd class="mt-2 text-ink">
-          The drier months are generally best for beaches and sightseeing. July is ideal if you
-          want to catch the Kinabayo Festival.
-        </dd>
-      </div>
-      <div class="reveal rounded-lg border border-line bg-surface p-6">
-        <dt class="font-display text-xl font-bold text-green">Tourism office hours</dt>
-        <dd class="mt-2 text-ink">
-          Typically Monday to Friday, 8:00 AM to 5:00 PM. Please confirm with the Dapitan City
-          Tourism Office.
-        </dd>
-      </div>
-    </dl>
+    <div class="space-y-6">
+      {info.map((item) => (
+        <article class="reveal grid gap-6 rounded-xl border border-line border-l-8 border-l-green bg-surface p-8 md:grid-cols-3 md:p-10">
+          <div>
+            <h3 class="font-display text-3xl font-bold text-green">{item.title}</h3>
+            <p class="mt-3 text-lg leading-relaxed text-ink">{item.summary}</p>
+            {item.action && (
+              <a
+                href={item.action.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-6 inline-block rounded bg-green px-6 py-3 font-semibold text-on-green hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green"
+              >
+                {item.action.label}
+                <span class="sr-only"> (opens in a new tab)</span>
+              </a>
+            )}
+          </div>
+          <dl class="grid gap-6 sm:grid-cols-2 md:col-span-2">
+            {item.details.map((detail) => (
+              <div>
+                <dt class="text-lg font-semibold text-green">{detail.label}</dt>
+                <dd class="mt-1 text-lg leading-relaxed text-ink">{detail.text}</dd>
+              </div>
+            ))}
+          </dl>
+        </article>
+      ))}
+    </div>
   </Section>
 
   <Section
