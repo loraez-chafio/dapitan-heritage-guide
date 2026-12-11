@@ -8,15 +8,27 @@ const featured = landmarks.slice(0, 3);
 ---
 
 <BaseLayout title="Dapitan Heritage Guide | Home">
-  <section class="hero bg-green text-on-green">
-    <div class="mx-auto max-w-6xl px-6 py-24">
-      <h1 class="hero-title font-display text-4xl font-bold md:text-6xl">Dapitan City</h1>
-      <p class="hero-tagline mt-4 max-w-2xl text-lg">
+  <section class="hero relative overflow-hidden bg-green text-[#f9f3e2]">
+    <img
+      src="/images/dapitan-hero.jpg"
+      alt=""
+      aria-hidden="true"
+      width="1600"
+      height="900"
+      fetchpriority="high"
+      data-parallax
+      class="hero-bg absolute inset-x-0 -top-[15%] h-[130%] w-full object-cover"
+    />
+    <div class="absolute inset-0 bg-black/55" aria-hidden="true"></div>
+
+    <div class="relative mx-auto max-w-6xl px-6 py-32 md:py-44">
+      <h1 class="hero-title font-display text-5xl font-bold md:text-7xl">Dapitan City</h1>
+      <p class="hero-tagline mt-4 max-w-2xl text-lg md:text-xl">
         Where Rizal's exile became a legacy of heritage, faith and festival.
       </p>
       <a
         href="/landmarks"
-        class="hero-cta mt-8 inline-block rounded bg-gold px-6 py-3 font-semibold text-bg hover:opacity-90"
+        class="hero-cta mt-8 inline-block rounded bg-gold px-6 py-3 font-semibold text-[#14120e] hover:opacity-90"
       >
         Explore Landmarks
       </a>
