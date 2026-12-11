@@ -1,9 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHeader from '../components/PageHeader.astro';
+import LandmarkSlideshow from '../components/LandmarkSlideshow.astro';
 import Section from '../components/Section.astro';
 import FestivalCard from '../components/FestivalCard.astro';
 import { festivals } from '../data/festivals.js';
+
+const slides = festivals.map((item) => ({ image: item.image, name: item.name }));
 
 const tips = [
   'Dress modestly when entering churches and shrines.',
@@ -16,9 +18,12 @@ const tips = [
 ---
 
 <BaseLayout title="Festivals & Cultural Calendar | Dapitan Heritage Guide">
-  <PageHeader
+  <LandmarkSlideshow
     title="Festivals & Cultural Calendar"
     subtitle="Celebrations that keep Dapitan's history, faith and community alive."
+    slides={slides}
+    label="Featured festivals"
+    groupLabel="Choose a festival slide"
   />
 
   <Section
