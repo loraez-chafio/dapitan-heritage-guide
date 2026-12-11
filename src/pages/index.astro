@@ -1,11 +1,25 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<BaseLayout title="Dapitan Heritage Guide | Home">
+  <section class="bg-green text-on-green">
+    <div class="mx-auto max-w-6xl px-6 py-24">
+      <h1 class="font-display text-4xl font-bold md:text-6xl">Dapitan City</h1>
+      <p class="mt-4 max-w-2xl text-lg">
+        Where Rizal's exile became a legacy of heritage, faith and festival.
+      </p>
+      <a
+        href="/landmarks"
+        class="mt-8 inline-block rounded bg-gold px-6 py-3 font-semibold text-bg hover:opacity-90"
+      >
+        Explore Landmarks
+      </a>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-6 py-16">
+    <h2 class="font-display text-3xl font-bold text-green">Destination Overview</h2>
+    <p class="mt-4 text-muted">Overview content goes here (Phase 2).</p>
+  </section>
+</BaseLayout>

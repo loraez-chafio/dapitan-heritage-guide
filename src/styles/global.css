@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+/* Class-based dark mode: <html class="dark"> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Light (parchment) tokens */
+:root {
+  --bg: #f4ecd8;
+  --surface: #fbf6e9;
+  --ink: #1a1814;
+  --muted: #5c5546;
+  --green: #2f5d3a;
+  --gold: #8a6414;
+  --line: #d8cba8;
+  --on-green: #fbf6e9;
+}
+
+/* Dark (ink black) tokens */
+.dark {
+  --bg: #14120e;
+  --surface: #1e1b15;
+  --ink: #f1e8d0;
+  --muted: #b5aa90;
+  --green: #7fb88a;
+  --gold: #d9b25a;
+  --line: #3a352a;
+  --on-green: #14120e;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-green: var(--green);
+  --color-gold: var(--gold);
+  --color-line: var(--line);
+  --color-on-green: var(--on-green);
+
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
